@@ -251,6 +251,7 @@ h1 span {
 }
 
 .discord-item {
+  display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
@@ -259,6 +260,7 @@ h1 span {
 
 .discord-item .social-link {
   width: 100%;
+  flex: none;
 }
 
 .autorole-panel {
@@ -273,8 +275,9 @@ h1 span {
 .autorole-summary {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 13px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -295,16 +298,9 @@ h1 span {
   text-transform: uppercase;
 }
 
-.autorole-current {
-  margin-left: auto;
-  color: #edf0f8;
-  font-size: 12px;
-  font-weight: 600;
-}
-
 .autorole-chevron {
   color: #8bd8ec;
-  font-size: 12px;
+  font-size: 13px;
   transition: transform 180ms ease;
 }
 
@@ -312,26 +308,26 @@ h1 span {
   transform: rotate(180deg);
 }
 
-.autorole-list {
+.autorole-content {
   display: grid;
-  gap: 4px;
-  padding: 0 13px 6px;
+  gap: 8px;
+  padding: 0 13px 12px;
 }
 
 .autorole-role {
-  padding: 8px 10px;
+  padding: 9px 11px;
   border: 1px solid rgba(145, 205, 221, .18);
-  border-radius: 8px;
+  border-radius: 9px;
   background: rgba(10, 16, 34, .9);
   color: #edf0f8;
   font-size: 12px;
+  font-weight: 600;
   user-select: none;
   pointer-events: none;
 }
 
 .autorole-hint {
   margin: 0;
-  padding: 0 13px 10px;
   color: #7f879b;
   font-size: 10px;
   line-height: 1.5;
