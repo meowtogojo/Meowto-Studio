@@ -254,16 +254,37 @@ h1 span {
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
+  width: 100%;
+}
+
+.discord-item .social-link {
+  width: 100%;
 }
 
 .autorole-panel {
-  display: grid;
-  gap: 6px;
-  padding: 10px 13px;
+  width: 100%;
   border: 1px solid rgba(174, 186, 222, .12);
   border-radius: 13px;
   background: linear-gradient(110deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .01));
   text-align: left;
+  overflow: hidden;
+}
+
+.autorole-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.autorole-summary::-webkit-details-marker { display: none; }
+
+.autorole-summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
 }
 
 .autorole-label {
@@ -274,38 +295,43 @@ h1 span {
   text-transform: uppercase;
 }
 
-.autorole-select {
-  width: 100%;
-  padding: 9px 11px;
-  border: 1px solid rgba(145, 205, 221, .22);
-  border-radius: 9px;
+.autorole-current {
+  margin-left: auto;
+  color: #edf0f8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.autorole-chevron {
+  color: #8bd8ec;
+  font-size: 12px;
+  transition: transform 180ms ease;
+}
+
+.autorole-panel[open] .autorole-chevron {
+  transform: rotate(180deg);
+}
+
+.autorole-list {
+  display: grid;
+  gap: 4px;
+  padding: 0 13px 6px;
+}
+
+.autorole-role {
+  padding: 8px 10px;
+  border: 1px solid rgba(145, 205, 221, .18);
+  border-radius: 8px;
   background: rgba(10, 16, 34, .9);
   color: #edf0f8;
-  font: inherit;
   font-size: 12px;
-  cursor: pointer;
-  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
-}
-
-.autorole-select:hover {
-  border-color: rgba(115, 190, 220, .45);
-  background: rgba(16, 24, 48, .95);
-}
-
-.autorole-select:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-  border-color: rgba(115, 190, 220, .55);
-  box-shadow: 0 0 0 3px rgba(105, 204, 231, .12);
-}
-
-.autorole-select option {
-  background: #0b1226;
-  color: #edf0f8;
+  user-select: none;
+  pointer-events: none;
 }
 
 .autorole-hint {
   margin: 0;
+  padding: 0 13px 10px;
   color: #7f879b;
   font-size: 10px;
   line-height: 1.5;
