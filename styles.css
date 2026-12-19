@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -41,6 +42,7 @@ body {
 .page-shell {
   position: relative;
   z-index: 1;
+  width: min(100%, 430px);
 }
 
 .particle {
@@ -59,10 +61,6 @@ body {
   12% { opacity: var(--opacity); }
   85% { opacity: var(--opacity); }
   100% { transform: translate3d(var(--drift), -110vh, 0) scale(1.2); opacity: 0; }
-}
-
-.page-shell {
-  width: min(100%, 430px);
 }
 
 .profile-card {
@@ -97,8 +95,17 @@ body {
   pointer-events: none;
 }
 
-.glow-one { top: -112px; left: -70px; background: radial-gradient(ellipse, rgba(36, 112, 220, .28), transparent 72%); }
-.glow-two { top: -122px; right: -75px; background: radial-gradient(ellipse, rgba(119, 66, 207, .25), transparent 72%); }
+.glow-one {
+  top: -112px;
+  left: -70px;
+  background: radial-gradient(ellipse, rgba(36, 112, 220, .28), transparent 72%);
+}
+
+.glow-two {
+  top: -122px;
+  right: -75px;
+  background: radial-gradient(ellipse, rgba(119, 66, 207, .25), transparent 72%);
+}
 
 .avatar {
   position: relative;
@@ -145,53 +152,6 @@ body {
   white-space: nowrap;
   text-shadow: 0 0 8px rgba(105, 204, 231, .85), 0 0 19px rgba(105, 204, 231, .4);
 }
-
-.avatar-orbit {
-  fill: #0b1228;
-  stroke: url(#avatar-glow);
-  stroke-width: 1.4;
-}
-
-.avatar-cat {
-  fill: #101a35;
-  stroke: url(#avatar-glow);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.cat-inner-ears,
-.cat-eyes,
-.cat-whiskers,
-.avatar-nose {
-  fill: none;
-  stroke: #c9d9ff;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.cat-inner-ears { stroke: #a8c9ff; stroke-width: 2; }
-.gojo-hair {
-  fill: #ecf5ff;
-  stroke: #9fbbff;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.gojo-headband { fill: #101326; stroke: #8a7ce0; stroke-width: 1.2; }
-.gojo-eyes {
-  fill: url(#cat-eye-glow);
-  stroke: #baf7ff;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.gojo-eye-shine { stroke: #fff; stroke-width: 1.5; stroke-linecap: round; }
-.cat-whiskers { stroke: #c2d3ef; stroke-width: 1.5; }
-.avatar-nose { fill: #f0a9e8; stroke: #f0a9e8; stroke-width: 1.8; }
-.gojo-collar { fill: none; stroke: #a99af0; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.cat-cheek { fill: #aa8be7; opacity: .8; }
 
 .eyebrow {
   position: relative;
@@ -307,11 +267,6 @@ h1 span {
   outline-offset: 2px;
 }
 
-.discord-stats {
-  color: #8bd8ec !important;
-  font-size: 10px !important;
-}
-
 .social-icon {
   display: grid;
   width: 42px;
@@ -330,9 +285,6 @@ h1 span {
   fill: currentColor;
 }
 
-.instagram .social-icon svg,
-.email .social-icon svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
-.instagram .social-icon svg .dot { fill: currentColor; stroke: none; }
 .youtube .social-icon { color: #e47b87; }
 .instagram .social-icon { color: #ad91d8; }
 .email .social-icon { color: #72bfd0; }
@@ -344,8 +296,33 @@ h1 span {
   gap: 3px;
 }
 
-.social-copy strong { font-size: 13px; font-weight: 600; }
-.social-copy small { color: var(--muted); font-size: 11px; }
+.social-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.social-copy small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.discord-stats {
+  color: #8bd8ec !important;
+  font-size: 10px !important;
+}
+
+.automatic-role {
+  display: block;
+  margin-top: 2px;
+  color: #aab6d8;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.automatic-role b {
+  color: #8eb8ff;
+  font-weight: 600;
+}
 
 .arrow {
   margin-left: auto;
@@ -355,7 +332,10 @@ h1 span {
 }
 
 .social-link:hover .arrow,
-.social-link:focus-visible .arrow { color: #8bd8ec; transform: translate(2px, -2px); }
+.social-link:focus-visible .arrow {
+  color: #8bd8ec;
+  transform: translate(2px, -2px);
+}
 
 .footer-note {
   margin: 21px 0 0;
@@ -363,14 +343,8 @@ h1 span {
   font-size: 10px;
 }
 
-.footer-note span:first-child { color: #aa98dc; }
-
-.edit-hint {
-  margin: 14px 8px 0;
-  color: #737b8f;
-  font-size: 10px;
-  line-height: 1.6;
-  text-align: center;
+.footer-note span:first-child {
+  color: #aa98dc;
 }
 
 @media (max-width: 420px) {
@@ -384,19 +358,4 @@ h1 span {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Automatic Discord role */
-.automatic-role {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 5px;
-  color: #aab6d8;
-  font-size: 11px;
-}
-
-.automatic-role b {
-  color: #8eb8ff;
-  font-weight: 700;
 }
