@@ -250,12 +250,10 @@ h1 span {
   gap: 8px;
 }
 
-/* Keeps the Discord link and dropdown stacked in the left column,
-   excluding the 40px copy button + 8px gap so it matches the exact width of other cards. */
 .discord-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   width: calc(100% - 48px);
 }
 
@@ -300,8 +298,27 @@ h1 span {
 
 .autorole-content {
   display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms ease, opacity 220ms ease;
+}
+
+.autorole-panel[open] .autorole-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.autorole-inner {
+  overflow: hidden;
+  min-height: 0;
+  display: grid;
   gap: 8px;
-  padding: 0 13px 12px;
+  padding: 0 13px;
+  transition: padding-bottom 280ms ease;
+}
+
+.autorole-panel[open] .autorole-inner {
+  padding-bottom: 12px;
 }
 
 .autorole-context {
