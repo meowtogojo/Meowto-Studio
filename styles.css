@@ -385,3 +385,18 @@ h1 span {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Automatic Discord role */
+.automatic-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  color: #aab6d8;
+  font-size: 11px;
+}
+
+.automatic-role b {
+  color: #8eb8ff;
+  font-weight: 700;
+}
