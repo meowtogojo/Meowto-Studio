@@ -250,8 +250,22 @@ h1 span {
   gap: 8px;
 }
 
-.autorole-panel {
+/* Keeps the Discord link and dropdown stacked in the left column,
+   excluding the 40px copy button + 8px gap so it matches the exact width of other cards. */
+.discord-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   width: calc(100% - 48px);
+}
+
+.discord-group .social-link {
+  width: 100%;
+  flex: none;
+}
+
+.autorole-panel {
+  width: 100%;
   border: 1px solid rgba(174, 186, 222, .12);
   border-radius: 13px;
   background: linear-gradient(110deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .01));
