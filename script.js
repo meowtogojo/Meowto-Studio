@@ -46,7 +46,7 @@ socialLinks.forEach((link) => {
 
 const discordStats = document.getElementById("discord-stats");
 if (discordStats) {
-  fetch("https://discord.com/api/v10/invites/Md24DUUc2m?with_counts=true")
+  fetch("https://discord.com/api/v10/invites/d8CJkDrURM?with_counts=true")
     .then((response) => {
       if (!response.ok) throw new Error("Discord stats unavailable");
       return response.json();
