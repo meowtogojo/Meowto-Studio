@@ -250,6 +250,67 @@ h1 span {
   gap: 8px;
 }
 
+.discord-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.autorole-panel {
+  display: grid;
+  gap: 6px;
+  padding: 10px 13px;
+  border: 1px solid rgba(174, 186, 222, .12);
+  border-radius: 13px;
+  background: linear-gradient(110deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .01));
+  text-align: left;
+}
+
+.autorole-label {
+  color: #a4d9e8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.autorole-select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid rgba(145, 205, 221, .22);
+  border-radius: 9px;
+  background: rgba(10, 16, 34, .9);
+  color: #edf0f8;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.autorole-select:hover {
+  border-color: rgba(115, 190, 220, .45);
+  background: rgba(16, 24, 48, .95);
+}
+
+.autorole-select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-color: rgba(115, 190, 220, .55);
+  box-shadow: 0 0 0 3px rgba(105, 204, 231, .12);
+}
+
+.autorole-select option {
+  background: #0b1226;
+  color: #edf0f8;
+}
+
+.autorole-hint {
+  margin: 0;
+  color: #7f879b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
 .social-link {
   flex: 1;
   min-width: 0;
