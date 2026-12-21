@@ -13,7 +13,6 @@
   </head>
   <body>
     <div class="particle-field" id="particles" aria-hidden="true"></div>
-    <button class="report-tab" id="open-report" type="button">Report bug</button>
     <dialog id="report-dialog" aria-labelledby="report-heading">
       <header class="report-header">
         <div><p class="report-kicker">MEOWTO STUDIOS / SUPPORT</p><h2 id="report-heading">Report a bug</h2></div>
@@ -21,10 +20,10 @@
       </header>
       <p class="report-intro">Help improve the site by describing what went wrong.</p>
       <form id="bug-form">
-        <div class="report-field"><label for="discord-name">Discord username</label><input id="discord-name" name="username" required maxlength="80" placeholder="@yourusername" /></div>
+        <div class="report-field"><label for="discord-name">Discord name</label><input id="discord-name" name="username" required maxlength="80" placeholder="@yourusername" /></div>
         <div class="report-field"><label for="bug-title">Bug title</label><input id="bug-title" name="title" required maxlength="225" placeholder="A short summary" /></div>
-        <div class="report-field"><label for="bug-description">Description</label><textarea id="bug-description" name="description" required maxlength="1850" rows="5" placeholder="What happened and how can we reproduce it?"></textarea></div>
-        <fieldset class="rating-field"><legend>Problem severity <span class="required-label">Required</span></legend>
+        <div class="report-field"><label for="bug-description">Bug description</label><textarea id="bug-description" name="description" required maxlength="1850" rows="5" placeholder="What happened and how can we reproduce it?"></textarea></div>
+        <fieldset class="rating-field"><legend>Star count <span class="required-label">Required</span></legend>
           <div class="severity-options">
             <label><input type="radio" name="rating" value="1" required /><span><b>1</b> Barely noticeable</span></label>
             <label><input type="radio" name="rating" value="2" /><span><b>2</b> Annoying</span></label>
@@ -33,7 +32,7 @@
             <label><input type="radio" name="rating" value="5" /><span><b>5</b> Impactful</span></label>
           </div>
         </fieldset>
-        <div class="report-field"><label for="bug-image">Screenshot <span class="report-hint">(optional)</span></label><input id="bug-image" type="file" name="screenshot" accept="image/png,image/jpeg" /><p class="report-hint">PNG or JPEG, up to 2 MB. Remove private information first.</p></div>
+        <div class="report-field"><label for="bug-image">Attachment <span class="report-hint">(optional)</span></label><input id="bug-image" type="file" name="screenshot" accept="image/png,image/jpeg" /><p class="report-hint">PNG or JPEG, up to 2 MB. Remove private information first.</p></div>
         <button class="report-send" type="submit">Send report</button>
         <p id="bug-status" role="status" aria-live="polite"></p>
       </form>
@@ -93,6 +92,7 @@
           </div>
         </nav>
 
+        <button class="report-tab" id="open-report" type="button">Report bug</button>
         <p class="footer-note">Made with <span aria-label="love">♥</span> · <span id="year"></span></p>
       </section>
     </main>
