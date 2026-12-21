@@ -511,3 +511,25 @@ h1 span {
 #bug-form fieldset { border: 1px solid #46516b; border-radius: 8px; }
 .stars { display: flex; flex-wrap: wrap; gap: 6px; }
 #bug-form button { padding: 10px; }
+
+#report-dialog { width: min(540px, calc(100vw - 28px)); padding: 28px; border: 1px solid #46516b; background: #10162a; box-shadow: 0 24px 80px #050817aa; }
+.report-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.report-kicker { color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .12em; margin: 0 0 8px; }
+#report-dialog h2 { font-family: 'Space Grotesk', sans-serif; font-size: 27px; margin: 0; }
+#close-report { background: #1b233b; color: #edf0f8; border: 1px solid #46516b; border-radius: 10px; width: 36px; height: 36px; font-size: 22px; cursor: pointer; }
+.report-intro, .report-hint { color: var(--muted); line-height: 1.5; }
+.report-intro { margin: 12px 0 24px; }
+#bug-form { gap: 19px; }
+.report-field { display: grid; gap: 7px; }
+.report-field label, #bug-form legend { font-weight: 600; }
+#bug-form input:not([type=radio]), #bug-form textarea { width: 100%; padding: 12px; background: #171e33; border: 1px solid #46516b; border-radius: 9px; }
+#bug-form fieldset { margin: 0; padding: 12px; }
+.report-hint { font-size: 12px; margin: 0; }
+.stars { gap: 8px; margin-top: 8px; }
+.stars label { padding: 7px; border: 1px solid #46516b; border-radius: 8px; cursor: pointer; }
+.stars label:has(input:checked) { border-color: var(--blue); background: #25344a; }
+#bug-form .report-send { background: #69cce7; color: #10162a; font-weight: 700; border: 0; padding: 13px; }
+#bug-status { min-height: 1.4em; color: var(--blue); }
+.discord-group { border: 1px solid #514b83; border-radius: 14px; background: linear-gradient(135deg, #24233f, #161d33); padding: 8px; }
+.discord-group .discord { background: transparent; border-color: transparent; }
+@media (max-width: 420px) { #report-dialog { padding: 19px; } }
