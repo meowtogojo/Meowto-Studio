@@ -15,25 +15,20 @@
     <div class="particle-field" id="particles" aria-hidden="true"></div>
     <button class="report-tab" id="open-report" type="button">Report bug</button>
     <dialog id="report-dialog" aria-labelledby="report-heading">
-      <h2 id="report-heading">Report bug</h2>
+      <header class="report-header">
+        <div><p class="report-kicker">MEOWTO STUDIOS / SUPPORT</p><h2 id="report-heading">Report a bug</h2></div>
+        <button type="button" id="close-report" aria-label="Close report">×</button>
+      </header>
+      <p class="report-intro">Help improve the site by describing what went wrong.</p>
       <form id="bug-form">
-        <label for="discord-name">Your Discord username</label>
-        <input id="discord-name" name="username" required maxlength="80" placeholder="Discord username" />
-        <label for="bug-title">Bug title</label>
-        <input id="bug-title" name="title" required maxlength="100" />
-        <label for="bug-description">Description</label>
-        <textarea id="bug-description" name="description" required maxlength="1500" rows="4" placeholder="Describe the problem. Avoid personal information."></textarea>
-        <fieldset><legend>Problem rating (1 = minor, 5 = severe)</legend>
-          <div class="stars" aria-label="Problem rating">
-            <label><input type="radio" name="rating" value="1" required /> 1 ★</label>
-            <label><input type="radio" name="rating" value="2" /> 2 ★</label>
-            <label><input type="radio" name="rating" value="3" /> 3 ★</label>
-            <label><input type="radio" name="rating" value="4" /> 4 ★</label>
-            <label><input type="radio" name="rating" value="5" /> 5 ★</label>
-          </div>
-        </fieldset>
-        <button type="submit">Send report</button>
-        <button type="button" id="close-report">Close</button>
+        <div class="report-field"><label for="discord-name">Discord username</label><input id="discord-name" name="username" required maxlength="80" placeholder="Your username" /></div>
+        <div class="report-field"><label for="bug-title">Bug title</label><input id="bug-title" name="title" required maxlength="100" placeholder="A short summary" /></div>
+        <div class="report-field"><label for="bug-description">Description</label><textarea id="bug-description" name="description" required maxlength="1500" rows="5" placeholder="What happened and how can we reproduce it?"></textarea></div>
+        <fieldset><legend>Problem rating</legend><p class="report-hint">1 = minor · 5 = severe</p><div class="stars" aria-label="Problem rating">
+          <label><input type="radio" name="rating" value="1" required /> 1 ★</label><label><input type="radio" name="rating" value="2" /> 2 ★</label><label><input type="radio" name="rating" value="3" /> 3 ★</label><label><input type="radio" name="rating" value="4" /> 4 ★</label><label><input type="radio" name="rating" value="5" /> 5 ★</label>
+        </div></fieldset>
+        <div class="report-field"><label for="bug-image">Screenshot <span class="report-hint">(optional)</span></label><input id="bug-image" type="file" name="screenshot" accept="image/png,image/jpeg" /><p class="report-hint">PNG or JPEG, up to 2 MB. Remove private information first.</p></div>
+        <button class="report-send" type="submit">Send report</button>
         <p id="bug-status" role="status" aria-live="polite"></p>
       </form>
     </dialog>
@@ -105,19 +100,23 @@ document.getElementById("close-report").addEventListener("click", () => reportDi
 bugForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(bugForm);
+  const file = data.get("screenshot");
+  if (file && file.size && (!['image/png','image/jpeg'].includes(file.type) || file.size > 2097152)) {
+    bugStatus.textContent = "Choose a PNG or JPEG smaller than 2 MB."; return;
+  }
   const button = bugForm.querySelector('[type="submit"]');
   button.disabled = true;
   bugStatus.textContent = "Sending…";
   try {
-    const response = await fetch("https://meowto-report.nikolaivanzyls.workers.dev/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: data.get("username"), title: data.get("title"), description: data.get("description"), rating: Number(data.get("rating")) }) });
-    if (!response.ok) throw new Error("Report failed");
+    const response = await fetch("https://meowto-report.nikolaivanzyls.workers.dev/", { method: "POST", body: data });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error("Report failed");
     bugForm.reset();
     bugStatus.textContent = "Report sent successfully!";
   } catch {
     bugStatus.textContent = "Could not send the report. Please try again later.";
   } finally { button.disabled = false; }
 });
-
-    </script>
+</script>
   </body>
 </html>
