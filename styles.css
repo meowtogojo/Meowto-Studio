@@ -586,3 +586,13 @@ h1 span {
   .social-link { gap: 8px; padding: 9px; }
   .social-icon { width: 34px; height: 34px; flex-basis: 34px; }
 }
+
+/* Compact automatic roles dropdown. */
+.discord-group .autorole-panel {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: start;
+}
+.discord-group .autorole-panel[open] { width: 100%; }
+.autorole-summary { padding: 7px 10px; gap: 6px; }
+.autorole-label { font-size: 8px; letter-spacing: .12em; }
