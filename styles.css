@@ -566,3 +566,11 @@ h1 span {
 #bug-form .report-send:disabled { opacity: .65; cursor: not-allowed; }
 #bug-status { margin: 0; }
 @media (max-width: 360px) { .severity-options { grid-template-columns: 1fr; } }
+
+/* Keep Discord's link, copy button and roles within the same grid. */
+.discord-group { width: 100%; min-width: 0; display: grid; gap: 10px; }
+.discord-group .social-item { display: flex; min-width: 0; width: 100%; }
+.discord-group .social-link { flex: 1 1 0; width: auto; min-width: 0; }
+.discord-group .autorole-panel { width: 100%; }
+.social-copy { min-width: 0; overflow-wrap: anywhere; }
+.report-tab { position: static; display: block; margin: 16px auto 0; }
