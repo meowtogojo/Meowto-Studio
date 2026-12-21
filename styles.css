@@ -533,3 +533,36 @@ h1 span {
 .discord-group { border: 1px solid #514b83; border-radius: 14px; background: linear-gradient(135deg, #24233f, #161d33); padding: 8px; }
 .discord-group .discord { background: transparent; border-color: transparent; }
 @media (max-width: 420px) { #report-dialog { padding: 19px; } }
+
+/* Report form refinements */
+#report-dialog { box-sizing: border-box; padding: 30px; }
+#bug-form { gap: 22px; }
+#bug-form input:not([type=radio]), #bug-form textarea {
+  box-sizing: border-box; background: #171e33; color: #edf0f8;
+  color-scheme: dark; border: 1px solid #46516b; border-radius: 10px;
+}
+#bug-form input::placeholder, #bug-form textarea::placeholder { color: #a4aec7; opacity: 1; }
+#bug-form input:focus-visible, #bug-form textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+#bug-form input[type=file]::file-selector-button { color: #edf0f8; background: #283451; border: 1px solid #59698c; border-radius: 6px; padding: 7px; margin-right: 8px; }
+#bug-form fieldset { min-width: 0; }
+.discord-group { padding: 12px; gap: 12px; }
+.discord-group .discord { min-height: 78px; }
+.discord-group .discord-stats { display: block; line-height: 1.6; font-size: 12px !important; }
+@media (max-width: 420px) { #report-dialog { padding: 18px; } }
+
+/* Responsive report panel */
+#report-dialog { width: min(560px, calc(100vw - 24px)); max-width: none; max-height: min(88dvh, 850px); padding: clamp(18px, 4vw, 30px); overflow-y: auto; }
+#bug-form { gap: 16px; }
+#bug-form input:not([type=radio]), #bug-form textarea { background: #171e33; color: #edf0f8; appearance: none; }
+#bug-form input[type=file] { appearance: auto; }
+#bug-form textarea { resize: vertical; min-height: 110px; }
+.rating-field legend { padding: 0 6px; }
+.required-label { font-size: 11px; color: #a4aec7; font-weight: 400; }
+.severity-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.severity-options label { display: flex; align-items: center; gap: 8px; padding: 9px; border: 1px solid #46516b; border-radius: 9px; cursor: pointer; font-size: 13px; }
+.severity-options label:has(input:checked) { border-color: #69cce7; background: #25344a; }
+.severity-options input { accent-color: #69cce7; margin: 0; }
+.severity-options b { color: #69cce7; }
+#bug-form .report-send:disabled { opacity: .65; cursor: not-allowed; }
+#bug-status { margin: 0; }
+@media (max-width: 360px) { .severity-options { grid-template-columns: 1fr; } }
