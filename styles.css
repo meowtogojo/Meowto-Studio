@@ -596,3 +596,13 @@ h1 span {
 .discord-group .autorole-panel[open] { width: 100%; }
 .autorole-summary { padding: 7px 10px; gap: 6px; }
 .autorole-label { font-size: 8px; letter-spacing: .12em; }
+
+
+/* Align automatic roles with the social cards in both states. */
+.discord-group .autorole-panel,
+.discord-group .autorole-panel[open] {
+  width: calc(100% - 48px);
+  max-width: calc(100% - 48px);
+  justify-self: start;
+  box-sizing: border-box;
+}
