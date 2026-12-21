@@ -33,6 +33,7 @@
           </div>
         </fieldset>
         <div class="report-field"><label for="bug-image">Attachment <span class="report-hint">(optional)</span></label><input id="bug-image" type="file" name="screenshot" accept="image/png,image/jpeg" /><p class="report-hint">PNG or JPEG, up to 2 MB. Remove private information first.</p></div>
+        <div class="report-field"><label for="access-code">Access code <span class="report-hint">(optional)</span></label><input id="access-code" name="accessCode" type="password" autocomplete="off" placeholder="Enter code for unlimited reports" /></div>
         <button class="report-send" type="submit">Send report</button>
         <p id="bug-status" role="status" aria-live="polite"></p>
       </form>
@@ -104,11 +105,21 @@ const reportDialog = document.getElementById("report-dialog");
 const sendButton = bugForm.querySelector('[type="submit"]');
 let sending = false;
 let nextSend = 0;
-try { nextSend = Number(localStorage.getItem("meowtoNextReport") || 0); } catch {}
+let limitReason = "cooldown";
+try { nextSend = Number(localStorage.getItem("meowtoNextReportV2") || 0); limitReason = localStorage.getItem("meowtoLimitReasonV2") || "cooldown"; } catch {}
+const codeInput = document.getElementById("access-code");
 function updateTimer() {
   const seconds = Math.max(0, Math.ceil((nextSend - Date.now()) / 1000));
-  sendButton.disabled = sending || seconds > 0;
-  sendButton.textContent = sending ? "Sending…" : seconds ? `Send available in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}` : "Send report";
+  sendButton.disabled = sending || (seconds > 0 && !codeInput.value.trim());
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const time = `${hours ? hours + ":" : ""}${String(minutes).padStart(2,"0")}:${String(seconds % 60).padStart(2,"0")}`;
+  sendButton.textContent = sending ? "Sending…" : seconds && !codeInput.value.trim() ? `${limitReason === "daily" ? "Daily reset" : "Send available"} in ${time}` : "Send report";
+}
+codeInput.addEventListener("input", updateTimer);
+function setLimit(seconds, reason) {
+  nextSend = Date.now() + seconds * 1000; limitReason = reason;
+  try { localStorage.setItem("meowtoNextReportV2", String(nextSend)); localStorage.setItem("meowtoLimitReasonV2", reason); } catch {}
 }
 setInterval(updateTimer, 1000);
 updateTimer();
@@ -119,7 +130,7 @@ function cleanName(value) { return value.trim().replace(/^@+/, "").trim(); }
 nameInput.addEventListener("blur", () => { const name = cleanName(nameInput.value); nameInput.value = name ? "@" + name : ""; });
 bugForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (sending || Date.now() < nextSend) return;
+  if (sending || (Date.now() < nextSend && !codeInput.value.trim())) return;
   const data = new FormData(bugForm);
   const username = cleanName(String(data.get("username") || ""));
   if (!username || username.length > 79) { bugStatus.textContent = "Enter a valid Discord username."; return; }
@@ -132,10 +143,9 @@ bugForm.addEventListener("submit", async (event) => {
   try {
     const response = await fetch("https://meowto-report.nikolaivanzyls.workers.dev/", { method: "POST", body: data });
     const result = await response.json();
-    if (response.status === 429) { bugStatus.textContent = "Report limit reached. Try again later."; return; }
+    if (response.status === 429) { setLimit(result.retryAfter || 30, result.reason || "cooldown"); bugStatus.textContent = "Report limit reached. Wait for the timer or enter a valid access code."; return; }
     if (!response.ok || !result.success) throw new Error("Report failed");
-    nextSend = Date.now() + 30 * 60 * 1000;
-    try { localStorage.setItem("meowtoNextReport", String(nextSend)); } catch {}
+    if (result.retryAfter) setLimit(result.retryAfter, "cooldown");
     bugForm.reset(); bugStatus.textContent = "Report sent successfully!";
   } catch { bugStatus.textContent = "Could not send the report. Please try again later."; }
   finally { sending = false; updateTimer(); }
